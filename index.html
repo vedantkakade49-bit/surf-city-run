@@ -1,6 +1,42 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Surf City Run</title>
-<style>body{margin:0;overflow:hidden;background:#111;font:700 14px system-ui;color:#fff}#hud{position:fixed;left:16px;top:12px;text-shadow:0 1px 4px #000;white-space:pre;font-size:18px}#msg{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#0b102088;font-size:20px;line-height:1.9}#err{position:fixed;bottom:0;left:0;right:0;background:#b00020;padding:8px;display:none;z-index:9}#x{position:fixed;left:50%;top:50%;margin:-8px 0 0 -4px}</style></head><body>
-<div id="hud"></div><div id="x">+</div><div id="msg"><div><b style="font-size:52px">SURF CITY RUN</b><br>A/D steer · Space double jump · Shift slide<br>E or click: grapple · R respawn<br><u>Click to start</u></div></div><div id="err"></div>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#111;font:700 14px system-ui;color:#fff}
+#hud{position:fixed;left:16px;top:12px;text-shadow:0 1px 4px #000;white-space:pre;font-size:18px}
+#msg{position:fixed;inset:0;display:grid;place-items:center;text-align:left;background:linear-gradient(110deg,rgba(5,10,22,.88),rgba(7,13,25,.54) 58%,rgba(5,10,22,.28));backdrop-filter:blur(5px);z-index:5;padding:28px}
+.menu{width:min(900px,100%);position:relative;padding:clamp(26px,5vw,58px);border:1px solid rgba(255,255,255,.13);border-radius:24px;background:linear-gradient(135deg,rgba(12,22,39,.82),rgba(8,14,27,.52));box-shadow:0 30px 100px rgba(0,0,0,.38);overflow:hidden}
+.menu:before{content:"";position:absolute;width:360px;height:360px;right:-130px;top:-190px;border-radius:50%;background:rgba(0,218,255,.12);filter:blur(65px);pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#8feeff;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:22px}
+.eyebrow:before{content:"";width:26px;height:1px;background:#4de5ff}
+.brand{font-size:clamp(46px,8vw,88px);line-height:.88;letter-spacing:-.075em;font-weight:950;margin:0;text-transform:uppercase}
+.brand span{display:block;color:#7cecff;text-shadow:0 0 34px rgba(0,220,255,.22)}
+.tagline{font-size:15px;font-weight:500;letter-spacing:.02em;color:rgba(235,243,255,.68);margin:24px 0 34px;line-height:1.6}
+.menu-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#startBtn{border:0;border-radius:9px;padding:16px 25px;background:#78eaff;color:#061321;font:850 12px system-ui;letter-spacing:1.7px;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 30px rgba(69,220,255,.2);transition:transform .2s,background .2s,box-shadow .2s}
+#startBtn:hover{transform:translateY(-2px);background:#a4f2ff;box-shadow:0 12px 36px rgba(69,220,255,.32)}
+#startBtn .arrow{font-size:16px;margin-left:18px}
+.hint{color:rgba(235,243,255,.46);font-size:11px;font-weight:600;letter-spacing:1.2px}
+.menu-bottom{display:flex;justify-content:space-between;gap:24px;align-items:end;border-top:1px solid rgba(255,255,255,.12);margin-top:42px;padding-top:23px}
+.controls-title{font-size:10px;letter-spacing:2px;color:rgba(235,243,255,.42);margin-bottom:12px}
+.controls{display:flex;gap:9px;flex-wrap:wrap}
+.control{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.7);font-size:11px;font-weight:600}
+.key{display:inline-grid;place-items:center;min-width:27px;height:26px;padding:0 7px;border:1px solid rgba(255,255,255,.2);border-bottom-width:2px;border-radius:6px;background:rgba(255,255,255,.06);color:#fff;font-size:10px}
+.menu-mark{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.25);white-space:nowrap}
+#err{position:fixed;bottom:0;left:0;right:0;background:#b00020;padding:8px;display:none;z-index:9}#x{position:fixed;left:50%;top:50%;margin:-8px 0 0 -4px}
+@media(max-width:600px){#msg{padding:14px}.menu{border-radius:18px;padding:28px 22px}.menu-bottom{display:block;margin-top:30px}.menu-mark{margin-top:20px}.tagline{font-size:13px;margin:18px 0 26px}.controls{gap:8px 12px}}
+</style></head><body>
+<div id="hud"></div><div id="x">+</div><div id="msg"><main class="menu">
+<div class="eyebrow">ROOFTOP PARKOUR · CITY SERIES 01</div>
+<h1 class="brand">SURF CITY <span>RUN.</span></h1>
+<p class="tagline">Find your line. Catch your momentum.<br>Own the skyline.</p>
+<div class="menu-actions"><button id="startBtn">Start running <span class="arrow">↗</span></button><span class="hint">PRESS ENTER TO PLAY</span></div>
+<div class="menu-bottom"><div><div class="controls-title">MOVEMENT CONTROLS</div><div class="controls">
+<span class="control"><span class="key">A</span><span class="key">D</span> Steer</span>
+<span class="control"><span class="key">SPACE</span> Jump</span>
+<span class="control"><span class="key">SHIFT</span> Slide</span>
+<span class="control"><span class="key">E</span> Grapple</span>
+<span class="control"><span class="key">R</span> Respawn</span>
+</div></div><div class="menu-mark">NO LIMITS. JUST FLOW.</div></div>
+</main></div><div id="err"></div>
 <script>onerror=(m,s,l)=>{const e=document.getElementById('err');e.style.display='block';e.textContent='CRASH: '+m+' (line '+l+')'}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -141,7 +177,8 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  view(dt);ren.render(scene,cam)}
 requestAnimationFrame(frame);
 function start(){running=true;$('msg').style.display='none';const r=ren.domElement.requestPointerLock&&ren.domElement.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}
-$('msg').onclick=start;
+$('startBtn').onclick=(e)=>{e.stopPropagation();start()};
+addEventListener('keydown',e=>{if(e.code==='Enter'&&!running)start()});
 addEventListener('mousedown',e=>{if(running&&e.button===0){if(!document.pointerLockElement)start();grapple()}});
 addEventListener('mousemove',e=>{if(document.pointerLockElement){P.yaw=Math.max(-.7,Math.min(.7,P.yaw-e.movementX*.002));P.pitch=Math.max(-.7,Math.min(.6,P.pitch-e.movementY*.002))}});
 document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&running){running=false;$('msg').style.display='grid'}});
