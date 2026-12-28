@@ -23,20 +23,68 @@
 .menu-mark{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.25);white-space:nowrap}
 #err{position:fixed;bottom:0;left:0;right:0;background:#b00020;padding:8px;display:none;z-index:9}#x{position:fixed;left:50%;top:50%;margin:-8px 0 0 -4px}
 @media(max-width:600px){#msg{padding:14px}.menu{border-radius:18px;padding:28px 22px}.menu-bottom{display:block;margin-top:30px}.menu-mark{margin-top:20px}.tagline{font-size:13px;margin:18px 0 26px}.controls{gap:8px 12px}}
+
+/* full-screen main menu */
+#msg{display:flex;align-items:stretch;text-align:left;padding:0;background:linear-gradient(90deg,rgba(4,9,19,.94) 0%,rgba(4,9,19,.78) 48%,rgba(4,9,19,.35) 100%);backdrop-filter:blur(2px);overflow:auto}
+#msg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(3,8,17,.7),transparent 35%),radial-gradient(ellipse at 76% 42%,rgba(49,194,228,.13),transparent 43%)}
+.menu-shell{position:relative;z-index:1;width:100%;min-height:100%;display:flex;flex-direction:column;padding:30px clamp(24px,6vw,88px) 25px}
+.menu-nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.13);padding-bottom:19px}
+.nav-logo{font-size:13px;letter-spacing:3px;font-weight:900}.nav-logo b{color:#70eaff}
+.nav-right{display:flex;gap:28px;align-items:center}
+.nav-link{border:0;background:none;color:rgba(235,244,255,.68);font:700 10px system-ui;letter-spacing:1.8px;cursor:pointer;padding:8px 0}
+.nav-link:hover{color:#83eaff}
+.season{font-size:9px;color:rgba(255,255,255,.36);letter-spacing:2px}
+.menu-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.65fr);gap:clamp(30px,7vw,110px);align-items:center;flex:1;padding:clamp(45px,8vh,100px) 0}
+.menu-copy{max-width:690px}
+.eyebrow{margin-bottom:25px}
+.brand{font-size:clamp(58px,9vw,112px);letter-spacing:-.085em}
+.brand span{color:#79eaff}
+.tagline{font-size:clamp(14px,1.5vw,17px);line-height:1.8;margin:27px 0 38px;max-width:390px}
+.menu-actions{gap:22px}
+#startBtn{min-width:190px;padding:18px 23px;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.side-panel{border-left:1px solid rgba(255,255,255,.17);padding:10px 0 10px 30px;max-width:340px}
+.panel-kicker{font-size:9px;letter-spacing:2.5px;color:#79eaff;margin-bottom:16px}
+.panel-title{font-size:22px;letter-spacing:-.6px;margin-bottom:10px}
+.panel-desc{font-size:12px;line-height:1.7;color:rgba(235,243,255,.55);font-weight:500;margin:0 0 25px}
+.feature-row{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid rgba(255,255,255,.1)}
+.feature-icon{width:32px;height:32px;border:1px solid rgba(120,234,255,.3);border-radius:9px;display:grid;place-items:center;color:#82eaff;font-size:15px}
+.feature-text strong{display:block;font-size:11px;letter-spacing:.3px}.feature-text small{display:block;margin-top:4px;color:rgba(235,243,255,.42);font-size:10px;font-weight:500}
+.menu-footer{display:flex;justify-content:space-between;align-items:end;gap:20px;border-top:1px solid rgba(255,255,255,.13);padding-top:17px}
+.footer-left{display:flex;gap:24px;flex-wrap:wrap}
+.footer-stat{font-size:9px;letter-spacing:1.6px;color:rgba(235,243,255,.38)}.footer-stat b{display:block;color:rgba(255,255,255,.82);font-size:10px;margin-top:6px;letter-spacing:1px}
+.footer-note{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.28)}
+.modal{position:fixed;inset:0;z-index:8;display:none;place-items:center;background:rgba(2,6,13,.78);backdrop-filter:blur(12px);padding:20px}
+.modal-card{width:min(500px,100%);border:1px solid rgba(255,255,255,.16);border-radius:18px;background:#101b2b;padding:28px;box-shadow:0 30px 90px #0009}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.modal-head h2{margin:0;font-size:20px;letter-spacing:-.5px}
+.close-modal{border:1px solid #ffffff25;background:#ffffff0c;color:#fff;border-radius:8px;width:32px;height:32px;cursor:pointer}
+.guide-line{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #ffffff13;color:#cbd5e1;font-size:12px}
+.guide-line .key{margin-left:5px}
+.setting-row{padding:15px 0;border-top:1px solid #ffffff13;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d7e2ef}
+.quality-buttons{display:flex;gap:6px}
+.quality-buttons button{border:1px solid #ffffff25;background:#ffffff09;color:#aebdce;border-radius:7px;padding:8px 10px;font:700 10px system-ui;cursor:pointer}
+.quality-buttons button.active{background:#79eaff;color:#061321;border-color:#79eaff}
+@media(max-width:760px){.menu-shell{padding:20px 22px}.menu-main{grid-template-columns:1fr;gap:34px;padding:55px 0 40px}.side-panel{border-left:0;border-top:1px solid #ffffff25;padding:22px 0 0;max-width:520px}.menu-footer{align-items:start;flex-direction:column}.nav-right{gap:14px}.season{display:none}.brand{font-size:clamp(56px,15vw,88px)}}
 </style></head><body>
-<div id="hud"></div><div id="x">+</div><div id="msg"><main class="menu">
-<div class="eyebrow">ROOFTOP PARKOUR · CITY SERIES 01</div>
+<div id="hud"></div><div id="x">+</div><div id="msg"><div class="menu-shell">
+<header class="menu-nav"><div class="nav-logo">SCR <b>/</b> CITY RUN</div><div class="nav-right"><button class="nav-link" id="howBtn">HOW TO PLAY</button><button class="nav-link" id="settingsBtn">SETTINGS</button><span class="season">CITY SERIES&nbsp; / &nbsp;01</span></div></header>
+<div class="menu-main">
+<section class="menu-copy"><div class="eyebrow">ROOFTOP PARKOUR · THE CITY IS YOURS</div>
 <h1 class="brand">SURF CITY <span>RUN.</span></h1>
-<p class="tagline">Find your line. Catch your momentum.<br>Own the skyline.</p>
-<div class="menu-actions"><button id="startBtn">Start running <span class="arrow">↗</span></button><span class="hint">PRESS ENTER TO PLAY</span></div>
-<div class="menu-bottom"><div><div class="controls-title">MOVEMENT CONTROLS</div><div class="controls">
-<span class="control"><span class="key">A</span><span class="key">D</span> Steer</span>
-<span class="control"><span class="key">SPACE</span> Jump</span>
-<span class="control"><span class="key">SHIFT</span> Slide</span>
-<span class="control"><span class="key">E</span> Grapple</span>
-<span class="control"><span class="key">R</span> Respawn</span>
-</div></div><div class="menu-mark">NO LIMITS. JUST FLOW.</div></div>
-</main></div><div id="err"></div>
+<p class="tagline">The skyline is your playground.<br>Build momentum, find your line and keep moving.</p>
+<div class="menu-actions"><button id="startBtn">PLAY NOW <span class="arrow">↗</span></button><span class="hint">PRESS ENTER TO START</span></div></section>
+<aside class="side-panel"><div class="panel-kicker">YOUR RUN STARTS HERE</div><div class="panel-title">Own the rooftops.</div><p class="panel-desc">Chain jumps, slide under hazards and swing across the city. Every run is a new route.</p>
+<div class="feature-row"><div class="feature-icon">↗</div><div class="feature-text"><strong>FLOW THROUGH THE CITY</strong><small>Keep your speed. Keep your combo.</small></div></div>
+<div class="feature-row"><div class="feature-icon">⌁</div><div class="feature-text"><strong>SWING YOUR WAY FORWARD</strong><small>Catch anchors and launch ahead.</small></div></div>
+<div class="feature-row"><div class="feature-icon">◇</div><div class="feature-text"><strong>CHASE THE HIGH SCORE</strong><small>Collect energy and beat your best.</small></div></div>
+</aside></div>
+<footer class="menu-footer"><div class="footer-left"><div class="footer-stat">MODE<b>ENDLESS RUN</b></div><div class="footer-stat">ENVIRONMENT<b>NEON CITY</b></div><div class="footer-stat">MOVEMENT<b>ROOFTOP FREERUN</b></div></div><div class="footer-note">NO LIMITS. JUST FLOW.</div></footer></div>
+<div class="modal" id="howModal"><div class="modal-card"><div class="modal-head"><h2>How to play</h2><button class="close-modal" data-close="howModal">×</button></div>
+<div class="guide-line"><span>Steer left / right</span><span><i class="key">A</i><i class="key">D</i></span></div><div class="guide-line"><span>Jump / double jump</span><span><i class="key">SPACE</i></span></div><div class="guide-line"><span>Slide under hazards</span><span><i class="key">SHIFT</i></span></div><div class="guide-line"><span>Grapple to an anchor</span><span><i class="key">E</i> <i class="key">CLICK</i></span></div><div class="guide-line"><span>Respawn</span><span><i class="key">R</i></span></div></div></div>
+<div class="modal" id="settingsModal"><div class="modal-card"><div class="modal-head"><h2>Settings</h2><button class="close-modal" data-close="settingsModal">×</button></div>
+<div class="setting-row"><span>Graphics quality</span><div class="quality-buttons"><button data-quality="low">LOW</button><button data-quality="balanced" class="active">BALANCED</button><button data-quality="high">HIGH</button></div></div>
+<div class="setting-row"><span>Camera sensitivity</span><div class="quality-buttons"><button data-sens="low">LOW</button><button data-sens="normal" class="active">NORMAL</button><button data-sens="high">HIGH</button></div></div>
+<p style="color:#8292a6;font-size:10px;line-height:1.6;margin:18px 0 0">Lower graphics can help maintain smoother performance on slower devices.</p></div></div></div><div id="err"></div>
 <script>onerror=(m,s,l)=>{const e=document.getElementById('err');e.style.display='block';e.textContent='CRASH: '+m+' (line '+l+')'}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -129,7 +177,7 @@ function spark(x,y,z){const k=K[kn++%60];Object.assign(k,{x,y,z,vx:R(-3,3),vy:R(
 const tether=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),new T.LineBasicMaterial({color:0x00e5ff}));tether.frustumCulled=false;tether.visible=false;scene.add(tether);
 // ---------- player ----------
 const P={x:0,y:0,z:-2,vx:0,vy:0,speed:CFG.minSpeed,jumps:2,ground:true,yaw:0,pitch:0,shield:2,combo:1,score:0,safe:0,surge:0,stop:0,shake:0,hook:null,seg:null};
-const keys={};let running=false,queued=-1,time=0,comboT=0;
+const keys={};let running=false,queued=-1,time=0,comboT=0,cameraSensitivity=.002;
 function reward(pts){P.combo=Math.min(20,P.combo+1);comboT=4;P.score+=pts*P.combo}
 function respawn(){const s=P.seg||segs[0];Object.assign(P,{x:0,z:s.z0-2,y:at(s,s.z0-2,0)+.1,vx:0,vy:0,jumps:2,shield:2,combo:1,hook:null,safe:1.5,speed:CFG.minSpeed,ground:true});for(const it of s.items)if(it.m){it.used=false;it.m.visible=true}}
 function hit(){if(P.safe>0)return;P.shield--;P.safe=1;P.combo=1;P.shake=.4;P.stop=.07;P.speed=CFG.minSpeed*.8;if(P.shield<0)respawn()}
@@ -178,9 +226,23 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
 requestAnimationFrame(frame);
 function start(){running=true;$('msg').style.display='none';const r=ren.domElement.requestPointerLock&&ren.domElement.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}
 $('startBtn').onclick=(e)=>{e.stopPropagation();start()};
+$('howBtn').onclick=()=>{$('howModal').style.display='grid'};
+$('settingsBtn').onclick=()=>{$('settingsModal').style.display='grid'};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).style.display='none');
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.style.display='none'}));
+document.querySelectorAll('[data-quality]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-quality]').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ const ratio=b.dataset.quality==='low'?1:b.dataset.quality==='high'?Math.min(devicePixelRatio,1.75):Math.min(devicePixelRatio,1.25);
+ ren.setPixelRatio(ratio);ren.setSize(innerWidth,innerHeight);
+});
+document.querySelectorAll('[data-sens]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-sens]').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ cameraSensitivity=b.dataset.sens==='low'?.0012:b.dataset.sens==='high'?.003:.002;
+});
+
 addEventListener('keydown',e=>{if(e.code==='Enter'&&!running)start()});
 addEventListener('mousedown',e=>{if(running&&e.button===0){if(!document.pointerLockElement)start();grapple()}});
-addEventListener('mousemove',e=>{if(document.pointerLockElement){P.yaw=Math.max(-.7,Math.min(.7,P.yaw-e.movementX*.002));P.pitch=Math.max(-.7,Math.min(.6,P.pitch-e.movementY*.002))}});
+addEventListener('mousemove',e=>{if(document.pointerLockElement){P.yaw=Math.max(-.7,Math.min(.7,P.yaw-e.movementX*cameraSensitivity));P.pitch=Math.max(-.7,Math.min(.6,P.pitch-e.movementY*cameraSensitivity))}});
 document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&running){running=false;$('msg').style.display='grid'}});
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space'){e.preventDefault();if(!e.repeat)queued=.16}if(e.code==='KeyE')grapple();if(e.code==='KeyR')respawn()});
 addEventListener('keyup',e=>keys[e.code]=false);
